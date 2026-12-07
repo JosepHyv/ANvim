@@ -23,13 +23,28 @@ frameworks or site assets here.
 Load options and leader keys before lazy.nvim.
 
 Keep plugin setup in its spec. Prefer `opts` over a custom `config` function.
-Put plugin-specific keymaps in the spec's `keys` field and global keymaps in
-`config/keymaps.lua`.
 
 Target Neovim 0.11+ only. Prefer `vim.lsp.config` and `vim.lsp.enable`; do not
 add compatibility branches for older Neovim versions.
 
 Do not add wrappers, utility modules, or plugins without a concrete need.
+
+## Keymaps
+
+- `config/keymaps.lua` is only for global mappings that do not depend on a
+  plugin.
+- Declare plugin-owned mappings in the `keys` field of the owning lazy.nvim
+  spec. Do not create separate per-plugin keymap files or require plugins from
+  `config/keymaps.lua`.
+- Every custom mapping must include `desc`. Specify `mode` when it is not
+  normal mode and use buffer-local mappings for LSP or filetype-specific
+  behavior.
+- Create custom LSP mappings on `LspAttach` in the LSP configuration, never
+  as unconditional global mappings.
+- Keep `keys` declarative. Move non-trivial callback logic to a named function
+  in the same capability module instead of embedding it in a long keymap.
+- Use consistent `<leader>` namespaces by capability and check for collisions
+  before adding mappings. Override built-in Neovim mappings only deliberately.
 
 ## Core plugins
 
