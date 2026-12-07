@@ -50,12 +50,28 @@ Do not add wrappers, utility modules, or plugins without a concrete need.
 
 - lazy.nvim is the only plugin manager and is bootstrapped in `config/lazy.lua`.
 - Mason installs external LSP servers, formatters, and linters. It does not
-  configure them; do not lazy-load `mason.nvim`.
-- `folke/snacks.nvim` provides the picker. Enable only explicitly approved
-  Snacks modules; do not copy LazyVim's full Snacks setup.
+  configure them; do not lazy-load `mason.nvim`. The install list lives in
+  `mason-tool-installer.nvim`'s `ensure_installed`.
+- `folke/snacks.nvim` provides the picker. Approved modules: `picker`, `git`
+  (lazygit) and `notifier`. Do not enable other modules or copy LazyVim's full
+  Snacks setup.
+- `stevearc/oil.nvim` is the file explorer. netrw stays disabled.
+- `nvim-mini/mini.icons` is the only icon provider and mocks
+  `nvim-web-devicons` for plugins that require it.
+- Colorschemes are plain lazy.nvim specs. Switch them with the Snacks picker;
+  the choice persists in `stdpath("state")`.
 - `ripgrep` is required for content search in the picker.
 
 Do not add a plugin only because LazyVim or NvChad includes it.
+
+## Language servers
+
+Enable with `vim.lsp.config` and `vim.lsp.enable`. Per-server settings live in
+`after/lsp/<name>.lua`.
+
+- `html`, `ts_ls`, `lua_ls` — web and Neovim config
+- `gopls`, `clangd`, `rust_analyzer` — backend
+- `ruff` — Python, the native `ruff server`; do not use `ruff_lsp`
 
 ## Agent tools
 
@@ -72,8 +88,39 @@ fixes, configuration changes, or discoveries, and `mem_session_summary` before
 closing a session. Do not run `engram sync` after changes or commit `.engram/`
 to this public repository.
 
+## Working with agents
+
+Adapted from Takuya Matsuyama's agentic Neovim workflow.
+
+- A plan in `docs/plans/` is a spec. It states what is wanted and why, not how.
+  The agent works out the Lua.
+- `docs/plans/` is git-ignored by design: it is development material. Never
+  commit it, never reference it from shipped files.
+- Implement only the step the user names. Add nothing beyond it.
+- Check your work lightly:
+  - `nvim --headless +qa` exits without errors.
+  - `:verbose map <key>` lists a mapping that was just added.
+- Do not scaffold test projects, install plugins to experiment, or drive the
+  UI. The user verifies behavior by restarting Neovim.
+- One step per commit, so the diff stays reviewable.
+
 ## Verification
 
 Run an actual Neovim smoke test after configuration changes. Do not treat Lua
-syntax alone as verification. When headless or format-check commands are added,
-record the exact working commands here.
+syntax alone as verification. These commands work:
+
+```sh
+root="${TMPDIR:-/tmp}/anvim-smoke"
+mkdir -p "$root"/{config,data,state,cache}
+ln -sfn "$PWD" "$root/config/nvim"
+export XDG_CONFIG_HOME="$root/config" XDG_DATA_HOME="$root/data" \
+  XDG_STATE_HOME="$root/state" XDG_CACHE_HOME="$root/cache"
+
+nvim --headless +qa
+nvim --headless "+lua print(vim.g.colors_name)" +qa
+nvim --headless "+lua print(vim.inspect(vim.lsp.config.lua_ls.cmd))" +qa
+```
+
+The isolated directories keep the smoke test away from a real
+`~/.local/share/nvim`. Some mappings are visual-only or buffer-local, so check
+them with `:verbose map <key>` and `:verbose vmap <key>` in the right mode.
