@@ -43,11 +43,17 @@ local function copy_code_block()
 	vim.notify(("%s:%d-%d"):format(file, first, last))
 end
 
+-- Hybrid line numbers (relative + absolute on the cursor line) to plain absolute.
+local function toggle_relative_number()
+	vim.opt.relativenumber = not vim.opt.relativenumber:get()
+end
+
 map({ "n", "v" }, "<leader>a", "gg<S-v>G", { desc = "Select all" })
 map({ "n", "v" }, "<leader>|", ":vsplit<CR>", { desc = "Split vertical" })
 map({ "n", "v" }, "<leader>-", ":split<CR>", { desc = "Split horizontal" })
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
+map("n", "<leader>un", toggle_relative_number, { desc = "Toggle relative line numbers" })
 
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })

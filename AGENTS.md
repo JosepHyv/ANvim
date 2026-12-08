@@ -2,7 +2,7 @@
 
 ## Project
 
-Anvim is a public, minimalist Neovim 0.11+ configuration written in Lua.
+Anvim is a public, minimalist Neovim 0.12+ configuration written in Lua.
 Follow KISS: prefer native Neovim APIs and the smallest understandable change.
 
 LazyVim and NvChad are UX references only. Anvim is not a distribution and must
@@ -24,8 +24,8 @@ Load options and leader keys before lazy.nvim.
 
 Keep plugin setup in its spec. Prefer `opts` over a custom `config` function.
 
-Target Neovim 0.11+ only. Prefer `vim.lsp.config` and `vim.lsp.enable`; do not
-add compatibility branches for older Neovim versions.
+Target Neovim 0.12+ only, as a rolling release. Prefer `vim.lsp.config` and
+`vim.lsp.enable`; do not add compatibility branches for older Neovim versions.
 
 Do not add wrappers, utility modules, or plugins without a concrete need.
 
@@ -45,6 +45,9 @@ Do not add wrappers, utility modules, or plugins without a concrete need.
   in the same capability module instead of embedding it in a long keymap.
 - Use consistent `<leader>` namespaces by capability and check for collisions
   before adding mappings. Override built-in Neovim mappings only deliberately.
+- Neovim 0.12 creates the `gr*` family (`gra`, `gri`, `grn`, `grr`, `grt`,
+  `grx`), `gO` and insert `<C-s>` globally. Use them instead of writing our
+  own, and never map a key that is a prefix of them.
 
 ## Core plugins
 

@@ -14,8 +14,10 @@ local function on_attach(event)
 	end
 	map("gd", vim.lsp.buf.definition, "Go to definition")
 	map("gD", vim.lsp.buf.declaration, "Go to declaration")
-	map("gr", vim.lsp.buf.references, "Go to references")
 	map("K", vim.lsp.buf.hover, "Hover")
+	map("gK", vim.lsp.buf.signature_help, "Signature help")
+	map("<leader>gd", function() Snacks.picker.lsp_definitions() end, "Definitions")
+	map("<leader>fs", function() Snacks.picker.lsp_workspace_symbols() end, "Workspace symbols")
 end
 
 return {
