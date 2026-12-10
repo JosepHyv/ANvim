@@ -14,7 +14,9 @@
   "nvim-lspconfig": { "branch": "master", "commit": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731" },
   "nvim-treesitter": { "branch": "main", "commit": "5cd21b87616e532f40c0dea11ec35b42e3301d17" },
   "oil.nvim": { "branch": "master", "commit": "b01b38ee78db96404c139f6c8f50a44be55fe66e" },
+  "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
+  "sidekick.nvim": { "branch": "main", "commit": "eceeccc458b7ffc5fb90da431cfd8d7fa49e56e1" },
   "snacks.nvim": { "branch": "main", "commit": "882c996cf28183f4d63640de0b4c02ec886d01f2" },
   "sonokai": { "branch": "master", "commit": "b023c5280b16fe2366f5e779d8d2756b3e5ee9c3" },
   "tiny-inline-diagnostic.nvim": { "branch": "main", "commit": "6e8ced487784ddc1e2dabf58a379b3d84b333b16" }

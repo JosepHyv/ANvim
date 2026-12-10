@@ -26,6 +26,8 @@ return {
 		lazy = false,
 		config = function()
 			vim.lsp.enable(servers)
+			vim.lsp.enable("copilot")
+			vim.lsp.inline_completion.enable()
 			vim.api.nvim_create_autocmd("LspAttach", { callback = on_attach })
 		end,
 	},

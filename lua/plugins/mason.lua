@@ -13,6 +13,7 @@ return {
 				"clangd",
 				"rust-analyzer",
 				"ruff",
+				"copilot-language-server",
 				-- formatters
 				"stylua",
 				"black",

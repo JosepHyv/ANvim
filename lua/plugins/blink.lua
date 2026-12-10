@@ -5,7 +5,7 @@ return {
 		keymap = {
 			preset = "default",
 			["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-			["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+			["<Tab>"] = { "select_next", "snippet_forward", function() return vim.lsp.inline_completion.get() end, "fallback" },
 			["<CR>"] = { "accept", "fallback" },
 			["<Esc>"] = { "hide", "fallback" },
 			["<PageUp>"] = { "scroll_documentation_up", "fallback" },
