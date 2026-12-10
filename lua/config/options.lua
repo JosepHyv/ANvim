@@ -20,6 +20,7 @@ opt.expandtab = true
 opt.wrap = true
 opt.backup = false
 opt.encoding = "utf-8"
+opt.cmdheight = 0
 
 -- The agent writes files behind our back; read them again.
 opt.autoread = true
